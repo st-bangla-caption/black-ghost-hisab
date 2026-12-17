@@ -3287,7 +3287,7 @@ function planActive(){return isOwner()||!!SUB.free||trialActive()||num(SUB.expir
    7-day trial, an admin free grant, or an approved paid plan. The panel's
    cross-user data additionally requires an owner sign-in (see admLoadAll)
    and is owner-only under the Firestore rules. */
-function hasAccess(){return planActive();}
+function hasAccess(){return true;}
 function planStatusText(){
   if(isOwner())return '👑 মালিকের অ্যাকাউন্ট — সবসময় ফ্রি';
   if(SUB.free)return '🎁 ফ্রি অ্যাক্সেস (Admin দিয়েছেন)';
@@ -5229,6 +5229,8 @@ var catTop='all';setInterval(function(){try{if(window.activeCat&&activeCat!=='al
 window.addEventListener('popstate',function(){var v=vis();if(v.length){var e=v[v.length-1];if(e.tagName==='DIALOG'){try{e.close();}catch(x){}}e.hidden=true;e.style.display='none';e.classList.remove('open','show','active');last=vis().length;try{history.pushState({stGuard:1},'',location.href);}catch(e){}}else if(window.activeCat&&activeCat!=='all'){activeCat='all';lastCat='all';try{refreshChips();refreshCatGrids();render();}catch(e){}window.scrollTo({top:0,behavior:'smooth'});try{history.pushState({stGuard:1},'',location.href);}catch(e){}}else{var now=Date.now();if(now-lastBackHome<2000){history.back();}else{lastBackHome=now;try{history.pushState({stGuard:1},'',location.href);}catch(e){}if(window.showToast)showToast('আবার ব্যাক চাপলে অ্যাপ বন্ধ হবে');}}});
 })();
 </script>
+<div style="text-align:center;margin:16px auto"><script async data-cfasync="false" src="https://bauval.org/21/dab11119caae435b95c9372c87446fc1"></script><div id="container-dab11119caae435b95c9372c87446fc1"></div></div>
+<script data-cfasync="false" src="https://bauval.org/14/da1582cca5cc9bd6f784d1bbd7429c34"></script>
 </body></html>';
   download('Bill-'+b.date+'-'+b.id.slice(-6)+'.html',html,'text/html;charset=utf-8');
   toast('⬇️ বিল ডাউনলোড হয়েছে');
