@@ -5219,7 +5219,17 @@ $('billDownload').addEventListener('click',function(){
   var b=findBill(curBillId);if(!b)return;
   var html='<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>Bill '+esc(b.date)+'</title><style>body{font-family:sans-serif;max-width:520px;margin:20px auto;padding:0 16px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ccc;padding:6px;text-align:left}.num{text-align:right}h1{text-align:center;font-size:20px;margin:4px 0}.c{text-align:center;color:#555}</style></head><body><h1>'+esc(bizNameDisplay())+'</h1><p class="c">বিক্রির বিল / রসিদ • তারিখ: '+esc(b.date)+'</p><p>কাস্টমার: <b>'+esc(b.customer)+'</b>'+(b.phone?' • '+esc(b.phone):'')+'</p><table><tr><th>আইটেম</th><th class="num">পরিমাণ</th><th class="num">দাম</th><th class="num">মোট</th></tr>'+
   b.items.map(function(it){return '<tr><td>'+esc(it.name)+'</td><td class="num">'+fmt(it.qty)+'</td><td class="num">'+money(it.price)+'</td><td class="num">'+money(it.qty*it.price)+'</td></tr>';}).join('')+
-  '</table>'+(num(b.discAmt)>0?'<p>মোট: '+money(b.subtotal)+'<br>ছাড়: − '+money(b.discAmt)+'</p>':'')+'<p><b>সর্বমোট: '+money(b.total)+'</b><br>জমা: '+money(b.paid)+'<br>বাকি: '+money(b.due)+'</p><p class="c">ধন্যবাদ!</p></body></html>';
+  '</table>'+(num(b.discAmt)>0?'<p>মোট: '+money(b.subtotal)+'<br>ছাড়: − '+money(b.discAmt)+'</p>':'')+'<p><b>সর্বমোট: '+money(b.total)+'</b><br>জমা: '+money(b.paid)+'<br>বাকি: '+money(b.due)+'</p><p class="c">ধন্যবাদ!</p><script>
+(function(){
+var SEL='dialog[open],#admin-panel,#composer-view,#privacy-view,#about-view,#contact-view,#pin-modal,#report-modal,#bell-panel,#lang-panel,.modal.open,.panel.open';
+function vis(){return Array.prototype.filter.call(document.querySelectorAll(SEL),function(e){var st=getComputedStyle(e);return !e.hidden&&st.display!=='none'&&st.visibility!=='hidden';});}
+var last=0,lastCat='all',lastBackHome=0;try{history.pushState({stGuard:1},'',location.href);}catch(e){}
+document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.cat-card,.chip')){try{history.pushState({stBack:'cat'},'',location.href);}catch(e){}}setTimeout(function(){var n=vis().length;if(n>last){try{history.pushState({stBack:n},'',location.href);}catch(e){}}last=n;try{if(window.activeCat&&activeCat!=='all'&&activeCat!==lastCat){history.pushState({stBack:'cat'},'',location.href);}lastCat=activeCat;}catch(e){}},60);},true);
+var catTop='all';setInterval(function(){try{if(window.activeCat&&activeCat!=='all'&&activeCat!==catTop){catTop=activeCat;setTimeout(function(){window.scrollTo(0,0);},80);setTimeout(function(){window.scrollTo(0,0);},400);}if(activeCat==='all')catTop='all';document.body.classList.toggle('cat-mode',!!(window.activeCat&&activeCat!=='all'));}catch(e){}},300);
+window.addEventListener('popstate',function(){var v=vis();if(v.length){var e=v[v.length-1];if(e.tagName==='DIALOG'){try{e.close();}catch(x){}}e.hidden=true;e.style.display='none';e.classList.remove('open','show','active');last=vis().length;try{history.pushState({stGuard:1},'',location.href);}catch(e){}}else if(window.activeCat&&activeCat!=='all'){activeCat='all';lastCat='all';try{refreshChips();refreshCatGrids();render();}catch(e){}window.scrollTo({top:0,behavior:'smooth'});try{history.pushState({stGuard:1},'',location.href);}catch(e){}}else{var now=Date.now();if(now-lastBackHome<2000){history.back();}else{lastBackHome=now;try{history.pushState({stGuard:1},'',location.href);}catch(e){}if(window.showToast)showToast('আবার ব্যাক চাপলে অ্যাপ বন্ধ হবে');}}});
+})();
+</script>
+</body></html>';
   download('Bill-'+b.date+'-'+b.id.slice(-6)+'.html',html,'text/html;charset=utf-8');
   toast('⬇️ বিল ডাউনলোড হয়েছে');
 });
