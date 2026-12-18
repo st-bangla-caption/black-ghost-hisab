@@ -11355,7 +11355,7 @@ setTimeout(function(){
   var hasPersisted=false;
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('firebase:authUser:')===0){hasPersisted=true;break;}}}catch(e){}
   if(hasPersisted){
-    setTimeout(function(){if(!authResolved&&!restoreOfflineSession()){authResolved=true;renderAccess();}},20000);
+    setTimeout(function(){if(!authResolved&&!restoreOfflineSession()){authResolved=true;renderAccess();}},4000);
     return;
   }
   /* v27: Firebase never resolved (blocked CDN / dead network) — fall back
